@@ -12,6 +12,7 @@
 
 ## 🧱 Structure
 - `index.html` — the whole site (HTML, CSS, JS and video list in one file)
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — site icon (the Druze five-colour star)
 - `CNAME` — custom domain for GitHub Pages
 - `.nojekyll` — serve files as-is
 
@@ -19,7 +20,7 @@
 Edit the `D` array in `index.html`: `[id, title, duration, [villages], group, region]`, newest first.
 
 ## 📍 Status
-🟢 v1.1 — 29 videos (removed Jerusalem 1900–1920 and Suwayda 2025).
+🟢 v1.2 — 29 videos, site icon added.
 
 ---
 A project of [RabieMan Labs](https://rabiemanlabs.com)
