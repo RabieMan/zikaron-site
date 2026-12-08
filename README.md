@@ -7,7 +7,7 @@
 ## ✨ What's on the page
 - Video archive from the project's first video to the latest, with title, duration and village on every card
 - Map of the Carmel, Galilee and Golan: coastline and lakes from Natural Earth 1:10m, real shaded relief computed in the browser from Terrain Tiles (AWS Open Data, Mapzen/SRTM), drawn fallback if it can't load — tap a village or region to filter
-- Filters by region, village, *Heritage & community* and *Beyond the villages*; oldest/newest sort
+- Filters by region, village and *Heritage & community*; oldest/newest sort (a group chip with no videos is hidden)
 - *About the project* button: the project's purpose, author and a note that it began in April 2025, in the early days of AI video tools
 - Videos play in-page via `youtube-nocookie.com`, loaded only on click
 
@@ -22,7 +22,7 @@
 Edit the `D` array in `index.html`: `[id, title, duration, [villages], group, region]`, newest first.
 
 ## 📍 Status
-🟢 v1.4.1 — real shaded-relief map, village points from Wikipedia coordinates, share image matching the live map.
+🟢 v1.5 — 28 videos (Haifa 1930 removed); shaded-relief map, Wikipedia village coordinates, share image.
 
 ---
 A project of [RabieMan Labs](https://rabiemanlabs.com)

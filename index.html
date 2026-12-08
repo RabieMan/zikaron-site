@@ -258,7 +258,6 @@ const D=[
 ["i_v6dVsVpJI","Isfiya: Where Time Stands Still in a Village of Peace","2:34",["isfiya"]],
 ["C3r0RGiXlN8","דאלית אל כרמל-פרח היסמין בניסן دالية الكرمل - زَهْرَةَ فُلٍّ فِي نَيْسَان 🌼","4:18",["daliya"]],
 ["Lc7Nc7CMfIo","מסע אל העבר של עספיא-رحلة إلى ماضي عسفيا 🕰️🎞️","3:17",["isfiya"]],
-["oaDAj28Pa4c","Haifa 1930: A Journey Back in Time to the City a Century Ago | AI Restoration ✨🎞️","1:41",[],"beyond"],
 ["CMab_BTrvxM","האוצר החבוי של עספיא (عسفيا) - בית הבד מהמאה ה19 🕵️‍♂️💎","1:42",["isfiya"]],
 ["_ugyU63Tg1U","פקיעין البقيعة Peki'in – כפר של היסטוריה, תרבות וטעמים ✨","5:30",["peqiin"]],
 ["HrCZVvg_enk","פני הכפרים כמו שלא ראיתם: מסע דיגיטלי אל חזות הכפרים הדרוזיים במאה הקודמת 🏡🤖","5:00",[],"heritage"],
@@ -299,7 +298,7 @@ function pins(){
 }
 function chips(){
   const L=T[lang],c=x=>D.filter(x).length;
-  const R=[["all",null,L.all,D.length],...["carmel","galil","golan"].map(r=>["region",r,L[r],c(v=>regs(v).has(r))]),...["heritage","beyond"].map(g=>["group",g,L[g],c(v=>v.g===g)])];
+  const R=[["all",null,L.all,D.length],...["carmel","galil","golan"].map(r=>["region",r,L[r],c(v=>regs(v).has(r))]),...["heritage","beyond"].map(g=>["group",g,L[g],c(v=>v.g===g)])].filter(x=>x[0]==="all"||x[3]>0);
   $("regions").innerHTML=R.map(([t,k,l,n])=>`<button class="chip" data-t2="${t}" data-k="${k||""}" aria-pressed="${f.type===t&&(f.key===k)}">${esc(l)}<small>${n}</small></button>`).join("");
   const vs=Object.entries(V).filter(([k,p])=>f.type==="village"?p.r===V[f.key].r:f.type==="region"&&p.r===f.key);
   $("villages").innerHTML=vs.map(([k,p])=>`<button class="chip" data-t2="village" data-k="${k}" aria-pressed="${f.type==="village"&&f.key===k}">${esc(p[lang])}<small>${c(v=>v.v.includes(k))}</small></button>`).join("");
