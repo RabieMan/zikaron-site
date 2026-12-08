@@ -19,7 +19,7 @@
 Edit the `D` array in `index.html`: `[id, title, duration, [villages], group, region]`, newest first.
 
 ## 📍 Status
-🟢 v1.0 — first version, video list to be filtered.
+🟢 v1.1 — 29 videos (removed Jerusalem 1900–1920 and Suwayda 2025).
 
 ---
 A project of [RabieMan Labs](https://rabiemanlabs.com)
