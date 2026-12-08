@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הזיכרון הדיגיטלי של הכפרים הדרוזים</title>
+<meta name="claude:search" content="A trilingual archive page (Hebrew, Arabic, English) that gathers short AI-restored videos about the look of Druze villages in the last century. Visitors filter by region or tap a village on a small map of the Carmel, Galilee and Golan, then open a video card. Dark darkroom look with a five-colour stripe, like a film archive or museum video wall.">
+<meta name="description" content="הזיכרון הדיגיטלי של הכפרים הדרוזים — סרטוני ארכיון שהוחזרו לחיים בעזרת AI. פרויקט של RabieMan Labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, respectful, a community archive — few hues, air, fine detail.
+   IDEA: a darkroom / film archive: prints laid out on a dark table, a map pinned beside them.
+   PICTURE: a hand-drawn map of the Carmel, Galilee and Golan with the villages as lit points.
+   COLOUR and TYPE: darkroom brown-black, photo-paper ivory, Druze five-colour stripe as the one flag of colour; Frank Ruhl / Naskh titles, Assistant / Noto Sans body.
+   LAYOUT: header, hero (title + map), filter row, card wall, footer. */
+:root{color-scheme:dark;--bg:#1b1713;--panel:#25201a;--ink:#f1e9da;--mut:#b7ab96;--line:#3a3128;--acc:#45c47b;--sea:#1e2a31;--land:#2b251e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Assistant","Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+:lang(ar) body,body:lang(ar){font-family:"Noto Sans Arabic","Assistant",system-ui,sans-serif}
+h1,h2{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:700;text-wrap:balance;line-height:1.08;margin:0}
+html[lang=ar] h1,html[lang=ar] h2{font-family:"Noto Naskh Arabic","Frank Ruhl Libre",serif;line-height:1.3}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stripe{display:flex;direction:ltr;height:14px;box-shadow:0 2px 10px #0006}.stripe i{flex:1}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:12px}
+.brand{color:var(--mut);text-decoration:none;font-weight:600;letter-spacing:.01em;direction:ltr}
+.brand b{color:var(--ink)}
+.langs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{background:none;border:0;border-radius:999px;padding:8px 14px;min-height:40px;color:var(--mut)}
+.langs button[aria-pressed=true]{background:var(--acc);color:#0d1a12;font-weight:700}
+</style>
+<div class="stripe" aria-hidden="true"><i style="background:#2e9e4f"></i><i style="background:#d0322e"></i><i style="background:#f1c232"></i><i style="background:#2a6fb8"></i><i style="background:#f4f1ea"></i></div>
+<header><div class="wrap">
+  <a class="brand" href="https://rabiemanlabs.com"><b>RabieMan</b> Labs</a>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="he" lang="he">עברית</button><button data-lang="ar" lang="ar">العربية</button><button data-lang="en" lang="en">English</button>
+  </div>
+</div></header>
+
+<style>
+.hero{padding-block:clamp(28px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kick{color:var(--acc);font-weight:700;margin:0 0 14px}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.lead{color:var(--mut);font-size:17px;max-width:34em;margin:18px 0 26px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.stats b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:36px;line-height:1}
+.stats span{color:var(--mut);font-size:14px}
+.map{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 30px 60px -30px #000}
+.map svg{display:block;width:100%;height:auto}
+.map .hint{margin:8px 6px 2px;font-size:14px;color:var(--mut);text-align:center}
+.v{cursor:pointer}
+.v circle.dot{fill:#f1c232;stroke:#1b1713;stroke-width:3;transition:r .2s}
+.v .halo{fill:#f1c232;opacity:.16}
+.v text{fill:var(--ink);font-size:30px;font-weight:600;paint-order:stroke;stroke:var(--land);stroke-width:8px}
+.v line{stroke:var(--mut);stroke-width:1.5;opacity:.6}
+.v.on circle.dot{fill:var(--acc)}.v.on .halo{fill:var(--acc);opacity:.3}.v.on text{fill:var(--acc)}
+.v:hover text,.v:focus text{fill:#fff}
+.rg{fill:var(--mut);font-size:34px;font-family:"Frank Ruhl Libre",serif;letter-spacing:.04em;cursor:pointer;opacity:.75}
+.rg.on{fill:var(--acc);opacity:1}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="kick" data-t="kicker"></p>
+    <h1 data-t="title"></h1>
+    <p class="lead" data-t="lead"></p>
+    <ul class="stats" id="stats"></ul>
+  </div>
+  <div class="map">
+    <svg id="map" viewBox="0 0 1000 930" direction="ltr" role="img" aria-labelledby="mapT">
+      <title id="mapT">Map</title>
+      <defs>
+        <linearGradient id="gSea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14212a"/><stop offset="1" stop-color="#1f3340"/></linearGradient>
+        <linearGradient id="gLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3126"/><stop offset="1" stop-color="#2a241d"/></linearGradient>
+        <pattern id="waves" width="36" height="14" patternUnits="userSpaceOnUse"><path d="M0 7q9-6 18 0t18 0" fill="none" stroke="#3d5563" stroke-width="1.3" opacity=".55"/></pattern>
+        <radialGradient id="gHill"><stop offset="0" stop-color="#6b5a40" stop-opacity=".75"/><stop offset=".55" stop-color="#57492f" stop-opacity=".35"/><stop offset="1" stop-color="#57492f" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gPeak"><stop offset="0" stop-color="#d9d0bf" stop-opacity=".55"/><stop offset=".4" stop-color="#7a6a50" stop-opacity=".45"/><stop offset="1" stop-color="#57492f" stop-opacity="0"/></radialGradient>
+        <clipPath id="frame"><rect x="14" y="14" width="972" height="902" rx="8"/></clipPath>
+      </defs>
+      <g clip-path="url(#frame)">
+        <rect width="1000" height="930" fill="url(#gLand)"/>
+        <!-- relief: Carmel ridge, Galilee highlands, Golan plateau, Hermon -->
+        <ellipse cx="185" cy="720" rx="150" ry="52" transform="rotate(-50 185 720)" fill="url(#gHill)"/>
+        <ellipse cx="440" cy="450" rx="210" ry="120" transform="rotate(-15 440 450)" fill="url(#gHill)"/>
+        <ellipse cx="520" cy="420" rx="70" ry="55" fill="url(#gPeak)"/>
+        <ellipse cx="830" cy="420" rx="120" ry="300" transform="rotate(8 830 420)" fill="url(#gHill)" opacity=".7"/>
+        <ellipse cx="930" cy="40" rx="150" ry="110" fill="url(#gPeak)"/>
+        <g fill="none" stroke="#7a6a50" stroke-width="1.2" opacity=".35">
+          <ellipse cx="520" cy="420" rx="40" ry="30"/><ellipse cx="520" cy="420" rx="75" ry="55"/><ellipse cx="505" cy="430" rx="120" ry="85"/>
+          <ellipse cx="930" cy="40" rx="70" ry="50"/><ellipse cx="930" cy="40" rx="130" ry="95"/>
+          <ellipse cx="190" cy="715" rx="95" ry="30" transform="rotate(-50 190 715)"/>
+        </g>
+        <!-- coastline: Natural Earth 1:10m -->
+        <path id="sea" d="M-60,1050 L20,1050 49,908 56,899 59,849 66,835 62,820 85,730 89,634 95,612 108,604 121,608 141,619 154,623 161,621 193,586 197,577 206,549 210,535 206,522 197,517 200,500 206,434 219,400 223,378 219,359 223,356 229,348 233,345 226,337 233,337 233,330 229,326 226,323 233,312 242,299 249,290 272,281 278,270 282,257 288,248 285,241 291,242 295,248 324,189 327,157 308,129 327,114 341,94 357,49 360,34 360,5 363,-10 380,-35 L-60,-35Z" fill="url(#gSea)"/>
+        <use href="#sea" fill="url(#waves)"/>
+        <use href="#sea" fill="none" stroke="#8fa9b5" stroke-width="2.5" stroke-linejoin="round" opacity=".7"/>
+        <!-- Hula, Jordan river, Sea of Galilee: Natural Earth 1:10m -->
+        <path d="M688,300 C690,360 712,420 700,480 C694,515 684,530 680,548 M672,752 C664,800 652,860 648,940" fill="none" stroke="#6f8d9a" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M666,324 L678,314 690,324 678,337Z" fill="#2a4150" stroke="#8fa9b5" stroke-width="1.5"/>
+        <path d="M658,563C665,558 671,546 678,546C685,546 695,557 702,563C709,569 714,575 718,582C722,589 728,596 728,603C728,610 720,616 719,623C718,630 721,637 721,643C721,649 720,652 718,659C716,666 710,676 709,683C708,690 713,696 713,703C713,710 713,715 707,723C701,731 688,752 678,752C668,752 652,735 647,723C643,712 653,690 651,683C650,676 640,685 638,683C636,681 642,676 638,669C634,662 617,654 612,643C607,632 606,614 610,603C614,592 630,583 638,576C646,569 651,568 658,563Z" fill="url(#gSea)" stroke="#8fa9b5" stroke-width="2.5"/>
+        <text x="740" y="660" fill="#9cb4bf" font-size="24" id="lblKin"></text>
+        <text x="900" y="112" text-anchor="middle" fill="#d9d0bf" font-size="22" opacity=".8" id="lblHermon"></text>
+        <circle cx="127" cy="657" r="7" fill="#d9d0bf" stroke="#1b1713" stroke-width="2"/><text x="112" y="694" text-anchor="end" fill="#d9d0bf" font-size="25" id="lblHaifa"></text>
+        <text x="48" y="300" fill="#7f99a6" font-size="28" font-style="italic" letter-spacing="2" id="lblSea"></text>
+      </g>
+      <!-- printed-map frame, north arrow, 10 km scale -->
+      <rect x="14" y="14" width="972" height="902" rx="8" fill="none" stroke="#8a7a60" stroke-width="2"/>
+      <rect x="24" y="24" width="952" height="882" rx="5" fill="none" stroke="#8a7a60" stroke-width="1" opacity=".5"/>
+      <g transform="translate(70 90)"><circle r="32" fill="#1b1713cc" stroke="#8a7a60"/><path d="M0-24 L9 8 0 2 -9 8Z" fill="#f1c232"/><text y="-38" text-anchor="middle" fill="#d9d0bf" font-size="22" font-weight="700">N</text></g>
+      <g transform="translate(830 880)" fill="#d9d0bf" font-size="20"><rect x="0" y="0" width="48" height="8" fill="#d9d0bf"/><rect x="48" y="0" width="49" height="8" fill="none" stroke="#d9d0bf" stroke-width="1.5"/><text x="0" y="-8">0</text><text x="97" y="-8" text-anchor="end">10 km</text></g>
+      <text class="rg" data-r="carmel" x="300" y="880" id="rgCarmel"></text>
+      <text class="rg" data-r="galil" x="560" y="300" id="rgGalil"></text>
+      <text class="rg" data-r="golan" x="880" y="420" text-anchor="middle" id="rgGolan"></text>
+      <g id="pins"></g>
+    </svg>
+    <p class="hint" data-t="hint"></p>
+  </div>
+</div></section>
+
+<style>
+.note{background:#2a2419;border:1px dashed #6b5a3c;color:#e3cf9e;border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 18px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;color:var(--mut)}
+.chip[aria-pressed=true]{border-color:var(--acc);color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc)}
+.chip small{opacity:.7;margin-inline-start:6px}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.sub .chip{min-height:40px;padding:6px 13px;font-size:15px}
+.meta{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px}
+.meta button{background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;color:var(--ink)}
+</style>
+<section class="wrap" id="archive">
+  <p class="note" id="note" hidden data-t="preview"></p>
+  <div class="bar">
+    <div class="chips" id="regions"></div>
+    <div class="meta"><span id="count" aria-live="polite"></span><button id="sort"></button></div>
+  </div>
+  <div class="sub" id="villages"></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;padding-block:26px 56px}
+.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#5a4c3c}
+.th{position:relative;aspect-ratio:16/9;background:radial-gradient(120% 90% at 70% 20%,#4a3c2c,#1f1a15);overflow:hidden}
+.th .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;font-family:"Frank Ruhl Libre","Noto Naskh Arabic",serif;font-size:24px;color:#e6d6b5;opacity:.85}
+.th .ph::before,.th .ph::after{content:"";position:absolute;inset-inline:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 10px,#0f0c0a 10px 20px);opacity:.6}
+.th .ph::before{top:6px}.th .ph::after{bottom:6px}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dur{position:absolute;bottom:8px;inset-inline-end:8px;background:#000c;color:#fff;font-size:13px;padding:2px 7px;border-radius:6px;direction:ltr}
+.play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .2s;background:#0005}
+.card:hover .play,.card:focus .play{opacity:1}
+.play svg{width:54px;height:54px}
+.cb{padding:12px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{margin:0;font-size:16px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{margin-top:auto;color:var(--acc);font-size:13px;font-weight:600}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px}
+</style>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+
+<style>
+footer{color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:24px}
+footer a{color:var(--ink)}
+dialog{border:0;padding:0;background:#000;border-radius:14px;width:min(960px,94vw);color:#fff}
+dialog::backdrop{background:#000d}
+dialog .vid{aspect-ratio:16/9}dialog iframe{width:100%;height:100%;border:0;display:block}
+dialog .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#15110e}
+dialog .top p{margin:0;font-size:15px}
+dialog .x{background:#2b241c;border:0;border-radius:10px;min-height:44px;padding:0 16px}
+</style>
+<footer><div class="stripe" aria-hidden="true"><i style="background:#2e9e4f"></i><i style="background:#d0322e"></i><i style="background:#f1c232"></i><i style="background:#2a6fb8"></i><i style="background:#f4f1ea"></i></div><div class="wrap">
+  <span><span data-t="project"></span> <a href="https://rabiemanlabs.com">RabieMan Labs</a></span>
+  <span data-t="hosted"></span>
+</div></footer>
+<dialog id="dlg"><div class="top"><p id="dlgT" dir="auto"></p><button class="x" id="dlgX" data-t="close"></button></div><div class="vid" id="dlgV"></div></dialog>
+
+<script>
+{
+const T={
+ he:{kicker:"פרויקט של RabieMan Labs",title:"הזיכרון הדיגיטלי של הכפרים הדרוזים",lead:"מסע בזמן אל חזות הכפרים הדרוזיים במאה הקודמת: תמונות וסרטי ארכיון שהוחזרו לחיים בעזרת בינה מלאכותית.",videos:"סרטונים",villages:"כפרים",regions:"אזורים",hint:"לחצו על כפר במפה",all:"הכל",carmel:"כרמל",galil:"גליל",golan:"גולן",heritage:"מורשת וקהילה",beyond:"מעבר לכפרים",old:"מהראשון",new:"מהחדש",count:n=>n+" סרטונים",empty:"אין סרטונים בבחירה הזו",project:"פרויקט של",hosted:"הסרטונים מתארחים ב-YouTube ומוצגים כאן בהטמעה.",close:"סגירה",preview:"תצוגה מקדימה: התמונות הממוזערות והניגון בתוך הדף יעבדו באתר החי. כאן לחיצה על כרטיס פותחת את הסרטון ב-YouTube.",haifa:"חיפה",hermon:"חרמון",kin:"כנרת",sea:"הים התיכון"},
+ ar:{kicker:"مشروع من RabieMan Labs",title:"الذاكرة الرقمية للقرى الدرزية",lead:"رحلة عبر الزمن إلى ملامح القرى الدرزية في القرن الماضي: صور وأفلام أرشيفية أُعيدت إلى الحياة بالذكاء الاصطناعي.",videos:"فيديو",villages:"قرى",regions:"مناطق",hint:"اضغطوا على قرية في الخريطة",all:"الكل",carmel:"الكرمل",galil:"الجليل",golan:"الجولان",heritage:"تراث ومجتمع",beyond:"ما وراء القرى",old:"من الأول",new:"من الأحدث",count:n=>n+" فيديو",empty:"لا توجد فيديوهات لهذا الاختيار",project:"مشروع من",hosted:"الفيديوهات مستضافة على YouTube ومعروضة هنا بالتضمين.",close:"إغلاق",preview:"معاينة: الصور المصغرة والتشغيل داخل الصفحة ستعمل في الموقع الحي. هنا يفتح الضغط على البطاقة الفيديو في YouTube.",haifa:"حيفا",hermon:"جبل الشيخ",kin:"بحيرة طبريا",sea:"البحر المتوسط"},
+ en:{kicker:"A RabieMan Labs project",title:"The Digital Memory of the Druze Villages",lead:"A journey back in time to the look of the Druze villages in the last century: archival photos and films brought back to life with AI.",videos:"videos",villages:"villages",regions:"regions",hint:"Tap a village on the map",all:"All",carmel:"Carmel",galil:"Galilee",golan:"Golan",heritage:"Heritage & community",beyond:"Beyond the villages",old:"Oldest first",new:"Newest first",count:n=>n+" videos",empty:"No videos for this selection",project:"A project by",hosted:"Videos are hosted on YouTube and embedded here.",close:"Close",preview:"Preview: thumbnails and in-page playback work on the live site. Here a card opens the video on YouTube.",haifa:"Haifa",hermon:"Mt Hermon",kin:"Sea of Galilee",sea:"Mediterranean"}
+};
+const V={
+ isfiya:{he:"עספיא",ar:"عسفيا",en:"Isfiya",r:"carmel",x:194,y:737,lx:228,ly:728,a:"start"},
+ daliya:{he:"דאלית אל-כרמל",ar:"دالية الكرمل",en:"Daliyat al-Karmel",r:"carmel",x:179,y:765,lx:228,ly:800,a:"start"},
+ yarka:{he:"ירכא",ar:"يركا",en:"Yarka",r:"galil",x:329,y:483,lx:262,ly:452,a:"end"},
+ julis:{he:"ג'ולס",ar:"جولس",en:"Julis",r:"galil",x:307,y:491,lx:262,ly:540,a:"end"},
+ yanuh:{he:"ינוח-ג'ת",ar:"يانوح-جث",en:"Yanuh-Jat",r:"galil",x:361,y:430,lx:330,ly:385,a:"end"},
+ hurfeish:{he:"חורפיש",ar:"حرفيش",en:"Hurfeish",r:"galil",x:453,y:415,lx:478,ly:372,a:"start"},
+ peqiin:{he:"פקיעין",ar:"البقيعة",en:"Peki'in",r:"galil",x:435,y:457,lx:560,ly:438,a:"start"},
+ beitjann:{he:"בית ג'אן",ar:"بيت جن",en:"Beit Jann",r:"galil",x:482,y:471,lx:560,ly:494,a:"start"},
+ maghar:{he:"מג'אר",ar:"المغار",en:"Maghar",r:"galil",x:508,y:553,lx:560,ly:565,a:"start"},
+ majdal:{he:"מג'דל שמס",ar:"مجدل شمس",en:"Majdal Shams",r:"golan",x:836,y:142,lx:836,ly:208,a:"middle"}
+};
+/* newest first, as on the channel; the project starts with the last one */
+const D=[
+["URk1Eo4mCLM","محطات من تاريخ عسفيا توثّق مسيرة مخاتير ورؤساء المجلس في القرن الماضي","2:11",["isfiya"]],
+["L9uBv6IkRfU","כפר עספיא בשנות החמישים מתוך הסרט \"גבעה 24 אינה עונה\"","3:22",["isfiya"]],
+["-8NLFGcD8HQ","The Prophets' Alliance: Jethro’s Revolutionary Advice to Moses","2:40",[],"heritage"],
+["i_v6dVsVpJI","Isfiya: Where Time Stands Still in a Village of Peace","2:34",["isfiya"]],
+["C3r0RGiXlN8","דאלית אל כרמל-פרח היסמין בניסן دالية الكرمل - زَهْرَةَ فُلٍّ فِي نَيْسَان 🌼","4:18",["daliya"]],
+["Lc7Nc7CMfIo","מסע אל העבר של עספיא-رحلة إلى ماضي عسفيا 🕰️🎞️","3:17",["isfiya"]],
+["FVkdCYJsAig","Jerusalem 1900-1920: A Rare Glimpse into History-Restored with AI 🌟","2:40",[],"beyond"],
+["oaDAj28Pa4c","Haifa 1930: A Journey Back in Time to the City a Century Ago | AI Restoration ✨🎞️","1:41",[],"beyond"],
+["CMab_BTrvxM","האוצר החבוי של עספיא (عسفيا) - בית הבד מהמאה ה19 🕵️‍♂️💎","1:42",["isfiya"]],
+["_ugyU63Tg1U","פקיעין البقيعة Peki'in – כפר של היסטוריה, תרבות וטעמים ✨","5:30",["peqiin"]],
+["NNbM8HWKCnA","Historic Protests in Al-Karama Square, Suwayda: Druze Demand Independence & Justice! 16/08/2025","8:00",[],"beyond"],
+["HrCZVvg_enk","פני הכפרים כמו שלא ראיתם: מסע דיגיטלי אל חזות הכפרים הדרוזיים במאה הקודמת 🏡🤖","5:00",[],"heritage"],
+["FJyFWAR1BIE","איך נראה הכפר הדרוזי בכרמל לפני 150 שנה? (القرية الدرزية القديمة) 🔍📜","2:35",[],"heritage","carmel"],
+["Ku5aW1hsFSA","המקומות הקדושים (المقامات) : מסע AI אל המקומות הקדושים של העדה הדרוזית בישראל לאורך 100 שנה 🌄✨","2:56",[],"heritage"],
+["0XiOyd6M5Uk","חורפיש (حرفيش) : מסע בזמן מנבי סבלאן של 1958 לשנות התשעים ⏳","2:10",["hurfeish"]],
+["-CLvJ-cR8IM","כשהכרמל האיר לראשונה: הטקסים שחיברו את דאלית אל-כרמל ועספיא לחשמל בשנות השישים 🌟⚡🌄","2:50",["daliya","isfiya"]],
+["BL_cUy-_MVU","ד\"ר סלמאן פלאח: האיש שהפך את המורשת הדרוזית לנכס תרבותי 🏫✨","2:22",[],"heritage"],
+["06bfgntY5nY","ינוח-ג'ת (يانوح-جث) : הכביש שנפתח לכפר הדרוזי – והמהפכה שחולל ב-1960 🛣️🎖️🌄","2:26",["yanuh"]],
+["Hf_pd2_dYEA","עספיא: תחנת הדלק הראשונה 1961 ⛽","1:54",["isfiya"]],
+["PB5qag4jyzw","דאלית אל כרמל: הכפר שלא הכרתם במאה ה-19 🏡🌿","1:56",["daliya"]],
+["o8pgudQ3QxU","מג'אר (المغار): שנות השישים, ה-AI חושף את השכבות האבודות 🕰️","2:54",["maghar"]],
+["TtHCJRghmvI","כפר עספיא: תיעוד מהעבר ושחזור בעזרת AI","2:36",["isfiya"]],
+["stL9_V5igdY","דאלית אל כרמל: תיעוד משנות השישים בעזרת AI🤖","3:19",["daliya"]],
+["j_P7-wrk5o0","כפר ג'ולס (جولس) מבן-גוריון ועד המנזול – איך נראה הכפר בשנות השישים 📜","2:11",["julis"]],
+["SyAIzK5xBuI","בית ג'אן (بيت جن) המקום שבין שמיים לאדמה – שם האצילות היא דרך חיים 🌄","2:05",["beitjann"]],
+["z23KEb4Gn1Y","מג'דל שמס (مجدل شمس) כשבינה מלאכותית פוגשת זיכרונות 🕰️🌄","1:59",["majdal"]],
+["LKPuGvtp6gE","ירכא של פעם: מסע מצולם לשנות ה-50 וה-70 שלא הכרתם 🕰️📸","1:54",["yarka"]],
+["UtgllQ3GZ-k","פקיעין (البقيعة) היסטוריה עתיקה מתעוררת לחיים 🕰️","2:01",["peqiin"]],
+["pIFHlkDj3B8","דלית אל כרמל (دالية الكرمل) סודות שנשתמרו 100 שנה 🕰️","1:34",["daliya"]],
+["t5QmMWkc4y8","כפר עספיא (عسفيا) ושכונת אלאונטוש של שנות ה-50 וה-60 כמו שלא ראיתם מעולם! 🕰️","1:43",["isfiya"]],
+["8u1Q83kNzQ0","מסע AI בזמן: הכפר עספיא של שנות ה-50 וה-60 קם לתחייה! 🎥","1:11",["isfiya"]]
+].map((r,i,a)=>({id:r[0],t:r[1],d:r[2],v:r[3],g:r[4]||null,rx:r[5]||null,n:a.length-i}));
+const LIVE=/(^|\.)rabiemanlabs\.com$|github\.io$/.test(location.hostname);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const regs=v=>{const s=new Set(v.v.map(k=>V[k].r));if(v.rx)s.add(v.rx);return s};
+let lang="he",f={type:"all",key:null},newest=false;
+try{const s=localStorage.getItem("zk-lang");if(T[s])lang=s}catch(e){}
+const $=id=>document.getElementById(id);
+const match=v=>f.type==="all"||(f.type==="region"&&regs(v).has(f.key))||(f.type==="village"&&v.v.includes(f.key))||(f.type==="group"&&v.g===f.key);
+function pins(){
+  const cnt=k=>D.filter(v=>v.v.includes(k)).length;
+  $("pins").innerHTML=Object.entries(V).map(([k,p])=>{const r=8+cnt(k)*1.6;const on=f.type==="village"&&f.key===k;
+    return `<g class="v${on?" on":""}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(p[lang])}">
+      <line x1="${p.x}" y1="${p.y}" x2="${p.lx}" y2="${p.ly-9}"/><circle class="halo" cx="${p.x}" cy="${p.y}" r="${r+14}"/>
+      <circle class="dot" cx="${p.x}" cy="${p.y}" r="${r}"/><text x="${p.lx}" y="${p.ly}" text-anchor="${p.a}">${esc(p[lang])}</text></g>`}).join("");
+  document.querySelectorAll(".rg").forEach(e=>e.classList.toggle("on",f.type==="region"&&f.key===e.dataset.r));
+}
+function chips(){
+  const L=T[lang],c=x=>D.filter(x).length;
+  const R=[["all",null,L.all,D.length],...["carmel","galil","golan"].map(r=>["region",r,L[r],c(v=>regs(v).has(r))]),...["heritage","beyond"].map(g=>["group",g,L[g],c(v=>v.g===g)])];
+  $("regions").innerHTML=R.map(([t,k,l,n])=>`<button class="chip" data-t2="${t}" data-k="${k||""}" aria-pressed="${f.type===t&&(f.key===k)}">${esc(l)}<small>${n}</small></button>`).join("");
+  const vs=Object.entries(V).filter(([k,p])=>f.type==="village"?p.r===V[f.key].r:f.type==="region"&&p.r===f.key);
+  $("villages").innerHTML=vs.map(([k,p])=>`<button class="chip" data-t2="village" data-k="${k}" aria-pressed="${f.type==="village"&&f.key===k}">${esc(p[lang])}<small>${c(v=>v.v.includes(k))}</small></button>`).join("");
+}
+function grid(){
+  const L=T[lang];let list=D.filter(match);if(!newest)list=list.slice().reverse();
+  $("count").textContent=L.count(list.length);$("sort").textContent=newest?L.new:L.old;
+  $("grid").innerHTML=list.length?list.map(v=>{const tag=v.v.length?v.v.map(k=>V[k][lang]).join(" · "):(v.rx?L[v.rx]+" · ":"")+L[v.g];const ph=v.v.length?V[v.v[0]][lang]:L[v.g];
+    return `<a class="card" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" data-id="${v.id}">
+      <div class="th"><div class="ph">${esc(ph)}</div><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#000a"/><path d="M22 17l15 10-15 10z" fill="#fff"/></svg></span><span class="dur">${esc(v.d)}</span></div>
+      <div class="cb"><h3 dir="auto">${esc(v.t)}</h3><span class="tags">${esc(tag)}</span></div></a>`}).join(""):`<p class="empty">${esc(L.empty)}</p>`;
+}
+function text(){
+  const L=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="en"?"ltr":"rtl";
+  document.title=L.title;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L[e.dataset.t]);
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $("rgCarmel").textContent=L.carmel;$("rgGalil").textContent=L.galil;$("rgGolan").textContent=L.golan;
+  $("lblHaifa").textContent=L.haifa;$("lblHermon").textContent=L.hermon;$("lblKin").textContent=L.kin;$("lblSea").textContent=L.sea;
+  const nv=Object.keys(V).length;$("stats").innerHTML=[[D.length,L.videos],[nv,L.villages],[3,L.regions]].map(([n,l])=>`<li><b>${n}</b><span>${esc(l)}</span></li>`).join("");
+}
+function all(){text();chips();pins();grid()}
+function set(t,k){f=(f.type===t&&f.key===k&&t!=="all")?{type:"all",key:null}:{type:t,key:k};chips();pins();grid()}
+document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.lang;try{localStorage.setItem("zk-lang",lang)}catch(x){}all()});
+$("regions").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)set(b.dataset.t2,b.dataset.k||null)});
+$("villages").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)set("village",b.dataset.k)});
+$("sort").addEventListener("click",()=>{newest=!newest;grid()});
+const goArchive=()=>$("archive").scrollIntoView({behavior:"smooth",block:"start"});
+$("map").addEventListener("click",e=>{const g=e.target.closest(".v");if(g){set("village",g.dataset.k);goArchive();return}const r=e.target.closest(".rg");if(r){set("region",r.dataset.r);goArchive()}});
+$("map").addEventListener("keydown",e=>{const g=e.target.closest(".v");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();set("village",g.dataset.k);goArchive()}});
+const dlg=$("dlg");
+$("grid").addEventListener("click",e=>{const a=e.target.closest(".card");if(!a||!LIVE||!dlg.showModal)return;e.preventDefault();
+  const v=D.find(x=>x.id===a.dataset.id);$("dlgT").textContent=v.t;
+  $("dlgV").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;dlg.showModal()});
+const close=()=>{dlg.close()};$("dlgX").addEventListener("click",close);
+dlg.addEventListener("close",()=>{$("dlgV").innerHTML=""});dlg.addEventListener("click",e=>{if(e.target===dlg)close()});
+$("note").hidden=LIVE;
+all();
+}
+</script>
+</body>
+</html>
