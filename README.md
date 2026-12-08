@@ -22,7 +22,7 @@
 Edit the `D` array in `index.html`: `[id, title, duration, [villages], group, region]`, newest first.
 
 ## 📍 Status
-🟢 v1.4 — real shaded-relief map, village points from Wikipedia coordinates, social share image.
+🟢 v1.4.1 — real shaded-relief map, village points from Wikipedia coordinates, share image matching the live map.
 
 ---
 A project of [RabieMan Labs](https://rabiemanlabs.com)
