@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הזיכרון הדיגיטלי של הכפרים הדרוזים</title>
 <meta name="claude:search" content="A trilingual archive page (Hebrew, Arabic, English) that gathers short AI-restored videos about the look of Druze villages in the last century. Visitors filter by region or tap a village on a small map of the Carmel, Galilee and Golan, then open a video card. Dark darkroom look with a five-colour stripe, like a film archive or museum video wall.">
+<link rel="canonical" href="https://zikaron.rabiemanlabs.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RabieMan Labs">
+<meta property="og:url" content="https://zikaron.rabiemanlabs.com/">
+<meta property="og:title" content="הזיכרון הדיגיטלי של הכפרים הדרוזים">
+<meta property="og:description" content="סרטוני ארכיון שהוחזרו לחיים בעזרת בינה מלאכותית: עספיא, דאלית אל-כרמל, פקיעין, בית ג'אן, מג'דל שמס ועוד. الذاكرة الرقمية للقرى الدرزية.">
+<meta property="og:image" content="https://zikaron.rabiemanlabs.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="מפת הכרמל, הגליל והגולן עם הכפרים הדרוזים, והכותרת הזיכרון הדיגיטלי של הכפרים הדרוזים">
+<meta property="og:locale" content="he_IL">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zikaron.rabiemanlabs.com/og.jpg">
 <meta name="description" content="הזיכרון הדיגיטלי של הכפרים הדרוזים — סרטוני ארכיון שהוחזרו לחיים בעזרת AI. פרויקט של RabieMan Labs.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -66,6 +81,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .map{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 30px 60px -30px #000}
 .map svg{display:block;width:100%;height:auto}
 .map .hint{margin:8px 6px 2px;font-size:14px;color:var(--mut);text-align:center}
+#relief,#fake{transition:opacity .8s}
 .v{cursor:pointer}
 .v circle.dot{fill:#f1c232;stroke:#1b1713;stroke-width:3;transition:r .2s}
 .v .halo{fill:#f1c232;opacity:.16}
@@ -98,7 +114,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       </defs>
       <g clip-path="url(#frame)">
         <rect width="1000" height="930" fill="url(#gLand)"/>
-        <!-- relief: Carmel ridge, Galilee highlands, Golan plateau, Hermon -->
+        <image id="relief" width="1000" height="930" preserveAspectRatio="none" opacity="0"/>
+        <g id="fake"><!-- drawn relief, replaced by real shaded relief once loaded -->
         <ellipse cx="185" cy="720" rx="150" ry="52" transform="rotate(-50 185 720)" fill="url(#gHill)"/>
         <ellipse cx="440" cy="450" rx="210" ry="120" transform="rotate(-15 440 450)" fill="url(#gHill)"/>
         <ellipse cx="520" cy="420" rx="70" ry="55" fill="url(#gPeak)"/>
@@ -108,8 +125,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
           <ellipse cx="520" cy="420" rx="40" ry="30"/><ellipse cx="520" cy="420" rx="75" ry="55"/><ellipse cx="505" cy="430" rx="120" ry="85"/>
           <ellipse cx="930" cy="40" rx="70" ry="50"/><ellipse cx="930" cy="40" rx="130" ry="95"/>
           <ellipse cx="190" cy="715" rx="95" ry="30" transform="rotate(-50 190 715)"/>
-        </g>
-        <!-- coastline: Natural Earth 1:10m -->
+        </g></g>
+        <!-- coastline: Natural Earth 1:10m; village points: Wikipedia coordinates; projection x=(lon-34.85)*909.1, y=(33.40-lat)*1082.4 -->
         <path id="sea" d="M-60,1050 L20,1050 49,908 56,899 59,849 66,835 62,820 85,730 89,634 95,612 108,604 121,608 141,619 154,623 161,621 193,586 197,577 206,549 210,535 206,522 197,517 200,500 206,434 219,400 223,378 219,359 223,356 229,348 233,345 226,337 233,337 233,330 229,326 226,323 233,312 242,299 249,290 272,281 278,270 282,257 288,248 285,241 291,242 295,248 324,189 327,157 308,129 327,114 341,94 357,49 360,34 360,5 363,-10 380,-35 L-60,-35Z" fill="url(#gSea)"/>
         <use href="#sea" fill="url(#waves)"/>
         <use href="#sea" fill="none" stroke="#8fa9b5" stroke-width="2.5" stroke-linejoin="round" opacity=".7"/>
@@ -118,8 +135,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
         <path d="M666,324 L678,314 690,324 678,337Z" fill="#2a4150" stroke="#8fa9b5" stroke-width="1.5"/>
         <path d="M658,563C665,558 671,546 678,546C685,546 695,557 702,563C709,569 714,575 718,582C722,589 728,596 728,603C728,610 720,616 719,623C718,630 721,637 721,643C721,649 720,652 718,659C716,666 710,676 709,683C708,690 713,696 713,703C713,710 713,715 707,723C701,731 688,752 678,752C668,752 652,735 647,723C643,712 653,690 651,683C650,676 640,685 638,683C636,681 642,676 638,669C634,662 617,654 612,643C607,632 606,614 610,603C614,592 630,583 638,576C646,569 651,568 658,563Z" fill="url(#gSea)" stroke="#8fa9b5" stroke-width="2.5"/>
         <text x="740" y="660" fill="#9cb4bf" font-size="24" id="lblKin"></text>
-        <text x="900" y="112" text-anchor="middle" fill="#d9d0bf" font-size="22" opacity=".8" id="lblHermon"></text>
-        <circle cx="127" cy="657" r="7" fill="#d9d0bf" stroke="#1b1713" stroke-width="2"/><text x="112" y="694" text-anchor="end" fill="#d9d0bf" font-size="25" id="lblHaifa"></text>
+        <path d="M916 30 l-9 14 h18z" fill="#d9d0bf" opacity=".8"/><text x="916" y="70" text-anchor="middle" fill="#d9d0bf" font-size="22" opacity=".85" id="lblHermon"></text>
+        <circle cx="144" cy="645" r="7" fill="#d9d0bf" stroke="#1b1713" stroke-width="2"/><text x="128" y="684" text-anchor="end" fill="#d9d0bf" font-size="25" id="lblHaifa"></text>
         <text x="48" y="300" fill="#7f99a6" font-size="28" font-style="italic" letter-spacing="2" id="lblSea"></text>
       </g>
       <!-- printed-map frame, north arrow, 10 km scale -->
@@ -181,6 +198,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 footer{color:var(--mut);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:24px}
 footer a{color:var(--ink)}
+footer .src{display:block;font-size:13px;opacity:.75}
 dialog{border:0;padding:0;background:#000;border-radius:14px;width:min(960px,94vw);color:#fff}
 dialog::backdrop{background:#000d}
 dialog .vid{aspect-ratio:16/9}dialog iframe{width:100%;height:100%;border:0;display:block}
@@ -198,7 +216,7 @@ dialog .x{background:#2b241c;border:0;border-radius:10px;min-height:44px;padding
 </style>
 <footer><div class="stripe" aria-hidden="true"><i style="background:#2e9e4f"></i><i style="background:#d0322e"></i><i style="background:#f1c232"></i><i style="background:#2a6fb8"></i><i style="background:#f4f1ea"></i></div><div class="wrap">
   <span><span data-t="project"></span> <a href="https://rabiemanlabs.com">RabieMan Labs</a></span>
-  <span data-t="hosted"></span>
+  <span><span data-t="hosted"></span> <span class="src" data-t="src"></span></span>
 </div></footer>
 <dialog id="about" class="about" aria-labelledby="abT">
   <div class="stripe" aria-hidden="true"><i style="background:#2e9e4f"></i><i style="background:#d0322e"></i><i style="background:#f1c232"></i><i style="background:#2a6fb8"></i><i style="background:#f4f1ea"></i></div>
@@ -216,21 +234,21 @@ dialog .x{background:#2b241c;border:0;border-radius:10px;min-height:44px;padding
 <script>
 {
 const T={
- he:{kicker:"פרויקט של RabieMan Labs",title:"הזיכרון הדיגיטלי של הכפרים הדרוזים",lead:"מסע בזמן אל חזות הכפרים הדרוזיים במאה הקודמת: תמונות וסרטי ארכיון שהוחזרו לחיים בעזרת בינה מלאכותית.",videos:"סרטונים",villages:"כפרים",regions:"אזורים",hint:"לחצו על כפר במפה",all:"הכל",carmel:"כרמל",galil:"גליל",golan:"גולן",heritage:"מורשת וקהילה",beyond:"מעבר לכפרים",old:"מהראשון",new:"מהחדש",count:n=>n+" סרטונים",empty:"אין סרטונים בבחירה הזו",project:"פרויקט של",hosted:"הסרטונים מתארחים ב-YouTube ומוצגים כאן בהטמעה.",close:"סגירה",preview:"תצוגה מקדימה: התמונות הממוזערות והניגון בתוך הדף יעבדו באתר החי. כאן לחיצה על כרטיס פותחת את הסרטון ב-YouTube.",haifa:"חיפה",hermon:"חרמון",about:"על המיזם",aboutTitle:"מיזם \"הזיכרון הדיגיטלי של הכפרים הדרוזיים\" בעזרת בינה מלאכותית",motto:"\"העבר חי דרך העיניים של העתיד\"",by:"מאת רביע מ. מנסור",p1:"הטכנולוגיה של היום מאפשרת לנו \"לחוות\" את האירועים ההיסטוריים, לא רק לקרוא או לשמוע עליהם.",p2:"באמצעות טכנולוגיות בינה מלאכותית מתקדמות, אני יוצר ארכיון חי של ההיסטוריה, התרבות והרגעים האנושיים שהפכו את הכפרים הדרוזיים לפסיפס ייחודי. המיזם משחזר ומחייה מקומות שתועדו בתמונות אך נעלמו, אירועי מפתח כדוגמת כינון המועצות המקומיות, דמויות וסיפורים.",p3:"המיזם אינו רק שימור, הוא גשר בין דורות: הדור הצעיר יכול \"לטייל\" בסמטאות שבהן גדלו סבא וסבתא, ללמוד על המורשת דרך חוויה ויזואלית, ולהבין איך ההחלטות של אתמול מעצבות את המחר.",noteH:"הערה:",note:"המיזם החל באפריל 2025, כשכלי הבינה המלאכותית ליצירת וידאו היו עדיין בתחילת דרכם. הסרטונים משקפים את יכולות הטכנולוגיה באותה תקופה, ובכך מתעדים גם פרק מוקדם בהתפתחותה.",kin:"כנרת",sea:"הים התיכון"},
- ar:{kicker:"مشروع من RabieMan Labs",title:"الذاكرة الرقمية للقرى الدرزية",lead:"رحلة عبر الزمن إلى ملامح القرى الدرزية في القرن الماضي: صور وأفلام أرشيفية أُعيدت إلى الحياة بالذكاء الاصطناعي.",videos:"فيديو",villages:"قرى",regions:"مناطق",hint:"اضغطوا على قرية في الخريطة",all:"الكل",carmel:"الكرمل",galil:"الجليل",golan:"الجولان",heritage:"تراث ومجتمع",beyond:"ما وراء القرى",old:"من الأول",new:"من الأحدث",count:n=>n+" فيديو",empty:"لا توجد فيديوهات لهذا الاختيار",project:"مشروع من",hosted:"الفيديوهات مستضافة على YouTube ومعروضة هنا بالتضمين.",close:"إغلاق",preview:"معاينة: الصور المصغرة والتشغيل داخل الصفحة ستعمل في الموقع الحي. هنا يفتح الضغط على البطاقة الفيديو في YouTube.",haifa:"حيفا",hermon:"جبل الشيخ",about:"عن المشروع",aboutTitle:"مشروع «الذاكرة الرقمية للقرى الدرزية» بالذكاء الاصطناعي",motto:"«الماضي يحيا من خلال عيون المستقبل»",by:"بقلم ربيع م. منصور",p1:"تتيح لنا تكنولوجيا اليوم أن «نعيش» الأحداث التاريخية، لا أن نقرأ أو نسمع عنها فحسب.",p2:"باستخدام تقنيات متقدمة للذكاء الاصطناعي، أبني أرشيفاً حيّاً للتاريخ والثقافة واللحظات الإنسانية التي جعلت من القرى الدرزية فسيفساء فريدة. يعيد المشروع إحياء أماكن وثّقتها الصور لكنها اختفت، وأحداثٍ مفصلية مثل تأسيس المجالس المحلية، وشخصياتٍ وقصصاً.",p3:"المشروع ليس حفظاً فحسب، بل جسر بين الأجيال: يستطيع الجيل الشاب أن «يتجوّل» في الأزقة التي نشأ فيها الأجداد، وأن يتعرّف على التراث من خلال تجربة بصرية، وأن يفهم كيف تصوغ قرارات الأمس ملامح الغد.",noteH:"ملاحظة:",note:"انطلق المشروع في نيسان 2025، حين كانت أدوات الذكاء الاصطناعي لإنتاج الفيديو لا تزال في بداياتها. تعكس الفيديوهات قدرات التقنية في تلك الفترة، وهي بذلك توثّق أيضاً مرحلة مبكرة من تطوّرها.",kin:"بحيرة طبريا",sea:"البحر المتوسط"},
- en:{kicker:"A RabieMan Labs project",title:"The Digital Memory of the Druze Villages",lead:"A journey back in time to the look of the Druze villages in the last century: archival photos and films brought back to life with AI.",videos:"videos",villages:"villages",regions:"regions",hint:"Tap a village on the map",all:"All",carmel:"Carmel",galil:"Galilee",golan:"Golan",heritage:"Heritage & community",beyond:"Beyond the villages",old:"Oldest first",new:"Newest first",count:n=>n+" videos",empty:"No videos for this selection",project:"A project by",hosted:"Videos are hosted on YouTube and embedded here.",close:"Close",preview:"Preview: thumbnails and in-page playback work on the live site. Here a card opens the video on YouTube.",haifa:"Haifa",hermon:"Mt Hermon",about:"About the project",aboutTitle:"The Digital Memory of the Druze Villages: an AI project",motto:"“The past lives on through the eyes of the future”",by:"By Rabie M. Mansour",p1:"Today’s technology lets us experience historical events, not only read or hear about them.",p2:"Using advanced AI technologies, I am building a living archive of the history, culture and human moments that made the Druze villages a unique mosaic. The project restores and revives places that were captured in photographs but have since disappeared, key events such as the founding of the local councils, and people and stories.",p3:"The project is more than preservation. It is a bridge between generations: young people can “walk” the alleys where their grandparents grew up, learn about their heritage through a visual experience, and understand how yesterday’s decisions shape tomorrow.",noteH:"Note:",note:"The project began in April 2025, when AI video tools were still in their early days. The videos reflect what the technology could do at the time, and so they also document an early chapter in its development.",kin:"Sea of Galilee",sea:"Mediterranean"}
+ he:{kicker:"פרויקט של RabieMan Labs",title:"הזיכרון הדיגיטלי של הכפרים הדרוזים",lead:"מסע בזמן אל חזות הכפרים הדרוזיים במאה הקודמת: תמונות וסרטי ארכיון שהוחזרו לחיים בעזרת בינה מלאכותית.",videos:"סרטונים",villages:"כפרים",regions:"אזורים",hint:"לחצו על כפר במפה",all:"הכל",carmel:"כרמל",galil:"גליל",golan:"גולן",heritage:"מורשת וקהילה",beyond:"מעבר לכפרים",old:"מהראשון",new:"מהחדש",count:n=>n+" סרטונים",empty:"אין סרטונים בבחירה הזו",project:"פרויקט של",hosted:"הסרטונים מתארחים ב-YouTube ומוצגים כאן בהטמעה.",src:"מפה: Natural Earth; תבליט: Terrain Tiles (Mapzen, SRTM).",close:"סגירה",preview:"תצוגה מקדימה: התמונות הממוזערות והניגון בתוך הדף יעבדו באתר החי. כאן לחיצה על כרטיס פותחת את הסרטון ב-YouTube.",haifa:"חיפה",hermon:"חרמון",about:"על המיזם",aboutTitle:"מיזם \"הזיכרון הדיגיטלי של הכפרים הדרוזיים\" בעזרת בינה מלאכותית",motto:"\"העבר חי דרך העיניים של העתיד\"",by:"מאת רביע מ. מנסור",p1:"הטכנולוגיה של היום מאפשרת לנו \"לחוות\" את האירועים ההיסטוריים, לא רק לקרוא או לשמוע עליהם.",p2:"באמצעות טכנולוגיות בינה מלאכותית מתקדמות, אני יוצר ארכיון חי של ההיסטוריה, התרבות והרגעים האנושיים שהפכו את הכפרים הדרוזיים לפסיפס ייחודי. המיזם משחזר ומחייה מקומות שתועדו בתמונות אך נעלמו, אירועי מפתח כדוגמת כינון המועצות המקומיות, דמויות וסיפורים.",p3:"המיזם אינו רק שימור, הוא גשר בין דורות: הדור הצעיר יכול \"לטייל\" בסמטאות שבהן גדלו סבא וסבתא, ללמוד על המורשת דרך חוויה ויזואלית, ולהבין איך ההחלטות של אתמול מעצבות את המחר.",noteH:"הערה:",note:"המיזם החל באפריל 2025, כשכלי הבינה המלאכותית ליצירת וידאו היו עדיין בתחילת דרכם. הסרטונים משקפים את יכולות הטכנולוגיה באותה תקופה, ובכך מתעדים גם פרק מוקדם בהתפתחותה.",kin:"כנרת",sea:"הים התיכון"},
+ ar:{kicker:"مشروع من RabieMan Labs",title:"الذاكرة الرقمية للقرى الدرزية",lead:"رحلة عبر الزمن إلى ملامح القرى الدرزية في القرن الماضي: صور وأفلام أرشيفية أُعيدت إلى الحياة بالذكاء الاصطناعي.",videos:"فيديو",villages:"قرى",regions:"مناطق",hint:"اضغطوا على قرية في الخريطة",all:"الكل",carmel:"الكرمل",galil:"الجليل",golan:"الجولان",heritage:"تراث ومجتمع",beyond:"ما وراء القرى",old:"من الأول",new:"من الأحدث",count:n=>n+" فيديو",empty:"لا توجد فيديوهات لهذا الاختيار",project:"مشروع من",hosted:"الفيديوهات مستضافة على YouTube ومعروضة هنا بالتضمين.",src:"الخريطة: Natural Earth؛ التضاريس: Terrain Tiles (Mapzen, SRTM).",close:"إغلاق",preview:"معاينة: الصور المصغرة والتشغيل داخل الصفحة ستعمل في الموقع الحي. هنا يفتح الضغط على البطاقة الفيديو في YouTube.",haifa:"حيفا",hermon:"جبل الشيخ",about:"عن المشروع",aboutTitle:"مشروع «الذاكرة الرقمية للقرى الدرزية» بالذكاء الاصطناعي",motto:"«الماضي يحيا من خلال عيون المستقبل»",by:"بقلم ربيع م. منصور",p1:"تتيح لنا تكنولوجيا اليوم أن «نعيش» الأحداث التاريخية، لا أن نقرأ أو نسمع عنها فحسب.",p2:"باستخدام تقنيات متقدمة للذكاء الاصطناعي، أبني أرشيفاً حيّاً للتاريخ والثقافة واللحظات الإنسانية التي جعلت من القرى الدرزية فسيفساء فريدة. يعيد المشروع إحياء أماكن وثّقتها الصور لكنها اختفت، وأحداثٍ مفصلية مثل تأسيس المجالس المحلية، وشخصياتٍ وقصصاً.",p3:"المشروع ليس حفظاً فحسب، بل جسر بين الأجيال: يستطيع الجيل الشاب أن «يتجوّل» في الأزقة التي نشأ فيها الأجداد، وأن يتعرّف على التراث من خلال تجربة بصرية، وأن يفهم كيف تصوغ قرارات الأمس ملامح الغد.",noteH:"ملاحظة:",note:"انطلق المشروع في نيسان 2025، حين كانت أدوات الذكاء الاصطناعي لإنتاج الفيديو لا تزال في بداياتها. تعكس الفيديوهات قدرات التقنية في تلك الفترة، وهي بذلك توثّق أيضاً مرحلة مبكرة من تطوّرها.",kin:"بحيرة طبريا",sea:"البحر المتوسط"},
+ en:{kicker:"A RabieMan Labs project",title:"The Digital Memory of the Druze Villages",lead:"A journey back in time to the look of the Druze villages in the last century: archival photos and films brought back to life with AI.",videos:"videos",villages:"villages",regions:"regions",hint:"Tap a village on the map",all:"All",carmel:"Carmel",galil:"Galilee",golan:"Golan",heritage:"Heritage & community",beyond:"Beyond the villages",old:"Oldest first",new:"Newest first",count:n=>n+" videos",empty:"No videos for this selection",project:"A project by",hosted:"Videos are hosted on YouTube and embedded here.",src:"Map: Natural Earth; relief: Terrain Tiles (Mapzen, SRTM).",close:"Close",preview:"Preview: thumbnails and in-page playback work on the live site. Here a card opens the video on YouTube.",haifa:"Haifa",hermon:"Mt Hermon",about:"About the project",aboutTitle:"The Digital Memory of the Druze Villages: an AI project",motto:"“The past lives on through the eyes of the future”",by:"By Rabie M. Mansour",p1:"Today’s technology lets us experience historical events, not only read or hear about them.",p2:"Using advanced AI technologies, I am building a living archive of the history, culture and human moments that made the Druze villages a unique mosaic. The project restores and revives places that were captured in photographs but have since disappeared, key events such as the founding of the local councils, and people and stories.",p3:"The project is more than preservation. It is a bridge between generations: young people can “walk” the alleys where their grandparents grew up, learn about their heritage through a visual experience, and understand how yesterday’s decisions shape tomorrow.",noteH:"Note:",note:"The project began in April 2025, when AI video tools were still in their early days. The videos reflect what the technology could do at the time, and so they also document an early chapter in its development.",kin:"Sea of Galilee",sea:"Mediterranean"}
 };
 const V={
- isfiya:{he:"עספיא",ar:"عسفيا",en:"Isfiya",r:"carmel",x:194,y:737,lx:228,ly:728,a:"start"},
- daliya:{he:"דאלית אל-כרמל",ar:"دالية الكرمل",en:"Daliyat al-Karmel",r:"carmel",x:179,y:765,lx:228,ly:800,a:"start"},
- yarka:{he:"ירכא",ar:"يركا",en:"Yarka",r:"galil",x:329,y:483,lx:262,ly:452,a:"end"},
- julis:{he:"ג'ולס",ar:"جولس",en:"Julis",r:"galil",x:307,y:491,lx:262,ly:540,a:"end"},
- yanuh:{he:"ינוח-ג'ת",ar:"يانوح-جث",en:"Yanuh-Jat",r:"galil",x:361,y:430,lx:330,ly:385,a:"end"},
- hurfeish:{he:"חורפיש",ar:"حرفيش",en:"Hurfeish",r:"galil",x:453,y:415,lx:478,ly:372,a:"start"},
- peqiin:{he:"פקיעין",ar:"البقيعة",en:"Peki'in",r:"galil",x:435,y:457,lx:560,ly:438,a:"start"},
- beitjann:{he:"בית ג'אן",ar:"بيت جن",en:"Beit Jann",r:"galil",x:482,y:471,lx:560,ly:494,a:"start"},
- maghar:{he:"מג'אר",ar:"المغار",en:"Maghar",r:"galil",x:508,y:553,lx:560,ly:565,a:"start"},
- majdal:{he:"מג'דל שמס",ar:"مجدل شمس",en:"Majdal Shams",r:"golan",x:836,y:142,lx:836,ly:208,a:"middle"}
+ isfiya:{he:"עספיא",ar:"عسفيا",en:"Isfiya",r:"carmel",lat:32.71717,lon:35.06514,x:195.6,y:739.1,lx:232,ly:730,a:"start"},
+ daliya:{he:"דאלית אל-כרמל",ar:"دالية الكرمل",en:"Daliyat al-Karmel",r:"carmel",lat:32.69306,lon:35.04944,x:181.3,y:765.2,lx:226,ly:800,a:"start"},
+ yarka:{he:"ירכא",ar:"يركا",en:"Yarka",r:"galil",lat:32.95389,lon:35.21222,x:329.3,y:482.9,lx:262,ly:462,a:"end"},
+ julis:{he:"ג'ולס",ar:"جولس",en:"Julis",r:"galil",lat:32.94417,lon:35.18583,x:305.3,y:493.4,lx:262,ly:540,a:"end"},
+ yanuh:{he:"ינוח-ג'ת",ar:"يانوح-جث",en:"Yanuh-Jat",r:"galil",lat:32.98063,lon:35.24531,x:359.4,y:453.9,lx:338,ly:412,a:"end"},
+ hurfeish:{he:"חורפיש",ar:"حرفيش",en:"Hurfeish",r:"galil",lat:33.01778,lon:35.34611,x:451.0,y:413.7,lx:478,ly:372,a:"start"},
+ peqiin:{he:"פקיעין",ar:"البقيعة",en:"Peki'in",r:"galil",lat:32.97417,lon:35.33139,x:437.6,y:460.9,lx:560,ly:446,a:"start"},
+ beitjann:{he:"בית ג'אן",ar:"بيت جن",en:"Beit Jann",r:"galil",lat:32.96528,lon:35.37944,x:481.3,y:470.5,lx:560,ly:498,a:"start"},
+ maghar:{he:"מג'אר",ar:"المغار",en:"Maghar",r:"galil",lat:32.89,lon:35.40833,x:507.6,y:552.0,lx:560,ly:563,a:"start"},
+ majdal:{he:"מג'דל שמס",ar:"مجدل شمس",en:"Majdal Shams",r:"golan",lat:33.27056,lon:35.77056,x:836.9,y:140.1,lx:836,ly:210,a:"middle"}
 };
 /* newest first, as on the channel; the project starts with the last one */
 const D=[
@@ -273,7 +291,7 @@ const $=id=>document.getElementById(id);
 const match=v=>f.type==="all"||(f.type==="region"&&regs(v).has(f.key))||(f.type==="village"&&v.v.includes(f.key))||(f.type==="group"&&v.g===f.key);
 function pins(){
   const cnt=k=>D.filter(v=>v.v.includes(k)).length;
-  $("pins").innerHTML=Object.entries(V).map(([k,p])=>{const r=8+cnt(k)*1.6;const on=f.type==="village"&&f.key===k;
+  $("pins").innerHTML=Object.entries(V).map(([k,p])=>{const r=7+Math.sqrt(cnt(k))*3;const on=f.type==="village"&&f.key===k;
     return `<g class="v${on?" on":""}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(p[lang])}">
       <line x1="${p.x}" y1="${p.y}" x2="${p.lx}" y2="${p.ly-9}"/><circle class="halo" cx="${p.x}" cy="${p.y}" r="${r+14}"/>
       <circle class="dot" cx="${p.x}" cy="${p.y}" r="${r}"/><text x="${p.lx}" y="${p.ly}" text-anchor="${p.a}">${esc(p[lang])}</text></g>`}).join("");
@@ -320,6 +338,33 @@ const close=()=>{dlg.close()};$("dlgX").addEventListener("click",close);
 dlg.addEventListener("close",()=>{$("dlgV").innerHTML=""});dlg.addEventListener("click",e=>{if(e.target===dlg)close()});
 const ab=$("about");$("aboutBtn").addEventListener("click",()=>{if(ab.showModal)ab.showModal();else ab.setAttribute("open","")});
 $("aboutX").addEventListener("click",()=>ab.close());ab.addEventListener("click",e=>{if(e.target===ab)ab.close()});
+async function relief(){
+  const Z=10,W=1500,H=1395,K=W/1000;          // canvas px per viewBox unit
+  const lonOf=x=>34.85+x/K/909.1, latOf=y=>33.40-y/K/1082.4;
+  const n=256*2**Z, gx=lon=>(lon+180)/360*n, gy=lat=>{const r=lat*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n};
+  const x0=Math.floor(gx(lonOf(0))/256),x1=Math.floor(gx(lonOf(W))/256),y0=Math.floor(gy(latOf(0))/256),y1=Math.floor(gy(latOf(H))/256);
+  const TW=(x1-x0+1)*256,TH=(y1-y0+1)*256,mos=document.createElement('canvas');mos.width=TW;mos.height=TH;const mc=mos.getContext('2d',{willReadFrequently:true});
+  const jobs=[];for(let tx=x0;tx<=x1;tx++)for(let ty=y0;ty<=y1;ty++)jobs.push(new Promise((ok,no)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{mc.drawImage(im,(tx-x0)*256,(ty-y0)*256);ok()};im.onerror=no;im.src=`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${Z}/${tx}/${ty}.png`}));
+  await Promise.all(jobs);
+  const src=mc.getImageData(0,0,TW,TH).data,el=i=>src[i]*256+src[i+1]+src[i+2]/256-32768;
+  const hAt=(px,py)=>{px=Math.max(0,Math.min(TW-2,px));py=Math.max(0,Math.min(TH-2,py));const ix=px|0,iy=py|0,fx=px-ix,fy=py-iy,b=(iy*TW+ix)*4;
+    const a=el(b),c=el(b+4),d=el(b+TW*4),e=el(b+TW*4+4);return a*(1-fx)*(1-fy)+c*fx*(1-fy)+d*(1-fx)*fy+e*fx*fy};
+  const E=new Float32Array(W*H);
+  for(let y=0;y<H;y++){const py=gy(latOf(y))-y0*256;for(let x=0;x<W;x++)E[y*W+x]=hAt(gx(lonOf(x))-x0*256,py)}
+  const out=document.createElement('canvas');out.width=W;out.height=H;const oc=out.getContext('2d'),img=oc.createImageData(W,H),o=img.data;
+  const cell=102/K,zf=2.2,az=135*Math.PI/180,alt=40*Math.PI/180;
+  const ramp=[[-450,[34,40,36]],[0,[46,40,31]],[200,[58,49,37]],[500,[84,70,50]],[900,[112,95,68]],[1400,[150,134,106]],[2200,[226,219,204]]];
+  const tint=h=>{for(let i=1;i<ramp.length;i++)if(h<=ramp[i][0]){const[a,ca]=ramp[i-1],[b,cb]=ramp[i],t=Math.max(0,(h-a)/(b-a));return ca.map((v,k)=>v+(cb[k]-v)*t)}return ramp[ramp.length-1][1]};
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;
+    const dzdx=((E[i-W+1]+2*E[i+1]+E[i+W+1])-(E[i-W-1]+2*E[i-1]+E[i+W-1]))/(8*cell),dzdy=((E[i+W-1]+2*E[i+W]+E[i+W+1])-(E[i-W-1]+2*E[i-W]+E[i-W+1]))/(8*cell);
+    const slope=Math.atan(zf*Math.hypot(dzdx,dzdy)),aspect=Math.atan2(dzdy,-dzdx);
+    let hs=Math.cos(Math.PI/2-alt)*Math.cos(slope)+Math.sin(Math.PI/2-alt)*Math.sin(slope)*Math.cos(az-aspect);hs=Math.max(0,hs);
+    const c=tint(E[i]),f=.35+hs*1.05,j=i*4;o[j]=Math.min(255,c[0]*f);o[j+1]=Math.min(255,c[1]*f);o[j+2]=Math.min(255,c[2]*f);o[j+3]=255}
+  oc.putImageData(img,0,0);return out;
+}
+
+const loadRelief=()=>relief().then(cv=>cv.toBlob(b=>{if(!b)return;const im=$("relief");im.addEventListener("load",()=>{im.setAttribute("opacity","1");$("fake").style.opacity="0"},{once:true});im.setAttribute("href",URL.createObjectURL(b))},"image/jpeg",.88)).catch(()=>{});
+(window.requestIdleCallback||setTimeout)(loadRelief);
 $("note").hidden=LIVE;
 all();
 }

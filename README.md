@@ -6,7 +6,7 @@
 
 ## ✨ What's on the page
 - Video archive from the project's first video to the latest, with title, duration and village on every card
-- Map of the Carmel, Galilee and Golan (coastline and lakes from Natural Earth 1:10m) — tap a village or region to filter
+- Map of the Carmel, Galilee and Golan: coastline and lakes from Natural Earth 1:10m, real shaded relief computed in the browser from Terrain Tiles (AWS Open Data, Mapzen/SRTM), drawn fallback if it can't load — tap a village or region to filter
 - Filters by region, village, *Heritage & community* and *Beyond the villages*; oldest/newest sort
 - *About the project* button: the project's purpose, author and a note that it began in April 2025, in the early days of AI video tools
 - Videos play in-page via `youtube-nocookie.com`, loaded only on click
@@ -14,6 +14,7 @@
 ## 🧱 Structure
 - `index.html` — the whole site (HTML, CSS, JS and video list in one file)
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — site icon (the Druze five-colour star)
+- `og.jpg` — 1200×630 share image for social networks (Open Graph / Twitter card)
 - `CNAME` — custom domain for GitHub Pages
 - `.nojekyll` — serve files as-is
 
@@ -21,7 +22,7 @@
 Edit the `D` array in `index.html`: `[id, title, duration, [villages], group, region]`, newest first.
 
 ## 📍 Status
-🟢 v1.3 — 29 videos, site icon, *About the project*.
+🟢 v1.4 — real shaded-relief map, village points from Wikipedia coordinates, social share image.
 
 ---
 A project of [RabieMan Labs](https://rabiemanlabs.com)
