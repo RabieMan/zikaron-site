@@ -8,6 +8,7 @@
 - Video archive from the project's first video to the latest, with title, duration and village on every card
 - Map of the Carmel, Galilee and Golan (coastline and lakes from Natural Earth 1:10m) — tap a village or region to filter
 - Filters by region, village, *Heritage & community* and *Beyond the villages*; oldest/newest sort
+- *About the project* button: the project's purpose, author and a note that it began in April 2025, in the early days of AI video tools
 - Videos play in-page via `youtube-nocookie.com`, loaded only on click
 
 ## 🧱 Structure
@@ -20,7 +21,7 @@
 Edit the `D` array in `index.html`: `[id, title, duration, [villages], group, region]`, newest first.
 
 ## 📍 Status
-🟢 v1.2 — 29 videos, site icon added.
+🟢 v1.3 — 29 videos, site icon, *About the project*.
 
 ---
 A project of [RabieMan Labs](https://rabiemanlabs.com)

@@ -60,6 +60,9 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .stats{display:flex;gap:28px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
 .stats b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:36px;line-height:1}
 .stats span{color:var(--mut);font-size:14px}
+.aboutbtn{margin-top:28px;display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--acc);color:var(--ink);border-radius:999px;padding:10px 22px;min-height:46px;font-weight:700}
+.aboutbtn:hover{background:var(--acc);color:#0d1a12}
+.aboutbtn .arr::after{content:"←"}html[dir=ltr] .aboutbtn .arr::after{content:"→"}
 .map{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 30px 60px -30px #000}
 .map svg{display:block;width:100%;height:auto}
 .map .hint{margin:8px 6px 2px;font-size:14px;color:var(--mut);text-align:center}
@@ -80,6 +83,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     <h1 data-t="title"></h1>
     <p class="lead" data-t="lead"></p>
     <ul class="stats" id="stats"></ul>
+    <button class="aboutbtn" id="aboutBtn" aria-haspopup="dialog"><span data-t="about"></span> <span aria-hidden="true" class="arr"></span></button>
   </div>
   <div class="map">
     <svg id="map" viewBox="0 0 1000 930" direction="ltr" role="img" aria-labelledby="mapT">
@@ -182,20 +186,39 @@ dialog::backdrop{background:#000d}
 dialog .vid{aspect-ratio:16/9}dialog iframe{width:100%;height:100%;border:0;display:block}
 dialog .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#15110e}
 dialog .top p{margin:0;font-size:15px}
+dialog.about{background:var(--panel);color:var(--ink);width:min(720px,94vw);max-height:90vh;overflow:auto;border:1px solid var(--line)}
+.abin{padding:clamp(22px,4vw,44px)}
+.abin h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px;padding-inline-end:90px}
+.abin blockquote{margin:0 0 6px;font-family:"Frank Ruhl Libre","Noto Naskh Arabic",serif;font-size:clamp(22px,2.6vw,28px);color:#f1c232;line-height:1.35}
+.abin .by{color:var(--mut);margin:0 0 22px}
+.abin p{font-size:17px;max-width:62ch}
+.anote{border-inline-start:3px solid #f1c232;background:#2d261c;padding:12px 16px;border-radius:8px;font-size:15px!important;color:#e3d6bb}
+.abx{position:absolute;top:26px;inset-inline-end:20px;color:var(--ink)}
 dialog .x{background:#2b241c;border:0;border-radius:10px;min-height:44px;padding:0 16px}
 </style>
 <footer><div class="stripe" aria-hidden="true"><i style="background:#2e9e4f"></i><i style="background:#d0322e"></i><i style="background:#f1c232"></i><i style="background:#2a6fb8"></i><i style="background:#f4f1ea"></i></div><div class="wrap">
   <span><span data-t="project"></span> <a href="https://rabiemanlabs.com">RabieMan Labs</a></span>
   <span data-t="hosted"></span>
 </div></footer>
+<dialog id="about" class="about" aria-labelledby="abT">
+  <div class="stripe" aria-hidden="true"><i style="background:#2e9e4f"></i><i style="background:#d0322e"></i><i style="background:#f1c232"></i><i style="background:#2a6fb8"></i><i style="background:#f4f1ea"></i></div>
+  <div class="abin">
+    <button class="x abx" id="aboutX" data-t="close"></button>
+    <h2 id="abT" data-t="aboutTitle"></h2>
+    <blockquote data-t="motto"></blockquote>
+    <p class="by" data-t="by"></p>
+    <p data-t="p1"></p><p data-t="p2"></p><p data-t="p3"></p>
+    <p class="anote"><b data-t="noteH"></b> <span data-t="note"></span></p>
+  </div>
+</dialog>
 <dialog id="dlg"><div class="top"><p id="dlgT" dir="auto"></p><button class="x" id="dlgX" data-t="close"></button></div><div class="vid" id="dlgV"></div></dialog>
 
 <script>
 {
 const T={
- he:{kicker:"פרויקט של RabieMan Labs",title:"הזיכרון הדיגיטלי של הכפרים הדרוזים",lead:"מסע בזמן אל חזות הכפרים הדרוזיים במאה הקודמת: תמונות וסרטי ארכיון שהוחזרו לחיים בעזרת בינה מלאכותית.",videos:"סרטונים",villages:"כפרים",regions:"אזורים",hint:"לחצו על כפר במפה",all:"הכל",carmel:"כרמל",galil:"גליל",golan:"גולן",heritage:"מורשת וקהילה",beyond:"מעבר לכפרים",old:"מהראשון",new:"מהחדש",count:n=>n+" סרטונים",empty:"אין סרטונים בבחירה הזו",project:"פרויקט של",hosted:"הסרטונים מתארחים ב-YouTube ומוצגים כאן בהטמעה.",close:"סגירה",preview:"תצוגה מקדימה: התמונות הממוזערות והניגון בתוך הדף יעבדו באתר החי. כאן לחיצה על כרטיס פותחת את הסרטון ב-YouTube.",haifa:"חיפה",hermon:"חרמון",kin:"כנרת",sea:"הים התיכון"},
- ar:{kicker:"مشروع من RabieMan Labs",title:"الذاكرة الرقمية للقرى الدرزية",lead:"رحلة عبر الزمن إلى ملامح القرى الدرزية في القرن الماضي: صور وأفلام أرشيفية أُعيدت إلى الحياة بالذكاء الاصطناعي.",videos:"فيديو",villages:"قرى",regions:"مناطق",hint:"اضغطوا على قرية في الخريطة",all:"الكل",carmel:"الكرمل",galil:"الجليل",golan:"الجولان",heritage:"تراث ومجتمع",beyond:"ما وراء القرى",old:"من الأول",new:"من الأحدث",count:n=>n+" فيديو",empty:"لا توجد فيديوهات لهذا الاختيار",project:"مشروع من",hosted:"الفيديوهات مستضافة على YouTube ومعروضة هنا بالتضمين.",close:"إغلاق",preview:"معاينة: الصور المصغرة والتشغيل داخل الصفحة ستعمل في الموقع الحي. هنا يفتح الضغط على البطاقة الفيديو في YouTube.",haifa:"حيفا",hermon:"جبل الشيخ",kin:"بحيرة طبريا",sea:"البحر المتوسط"},
- en:{kicker:"A RabieMan Labs project",title:"The Digital Memory of the Druze Villages",lead:"A journey back in time to the look of the Druze villages in the last century: archival photos and films brought back to life with AI.",videos:"videos",villages:"villages",regions:"regions",hint:"Tap a village on the map",all:"All",carmel:"Carmel",galil:"Galilee",golan:"Golan",heritage:"Heritage & community",beyond:"Beyond the villages",old:"Oldest first",new:"Newest first",count:n=>n+" videos",empty:"No videos for this selection",project:"A project by",hosted:"Videos are hosted on YouTube and embedded here.",close:"Close",preview:"Preview: thumbnails and in-page playback work on the live site. Here a card opens the video on YouTube.",haifa:"Haifa",hermon:"Mt Hermon",kin:"Sea of Galilee",sea:"Mediterranean"}
+ he:{kicker:"פרויקט של RabieMan Labs",title:"הזיכרון הדיגיטלי של הכפרים הדרוזים",lead:"מסע בזמן אל חזות הכפרים הדרוזיים במאה הקודמת: תמונות וסרטי ארכיון שהוחזרו לחיים בעזרת בינה מלאכותית.",videos:"סרטונים",villages:"כפרים",regions:"אזורים",hint:"לחצו על כפר במפה",all:"הכל",carmel:"כרמל",galil:"גליל",golan:"גולן",heritage:"מורשת וקהילה",beyond:"מעבר לכפרים",old:"מהראשון",new:"מהחדש",count:n=>n+" סרטונים",empty:"אין סרטונים בבחירה הזו",project:"פרויקט של",hosted:"הסרטונים מתארחים ב-YouTube ומוצגים כאן בהטמעה.",close:"סגירה",preview:"תצוגה מקדימה: התמונות הממוזערות והניגון בתוך הדף יעבדו באתר החי. כאן לחיצה על כרטיס פותחת את הסרטון ב-YouTube.",haifa:"חיפה",hermon:"חרמון",about:"על המיזם",aboutTitle:"מיזם \"הזיכרון הדיגיטלי של הכפרים הדרוזיים\" בעזרת בינה מלאכותית",motto:"\"העבר חי דרך העיניים של העתיד\"",by:"מאת רביע מ. מנסור",p1:"הטכנולוגיה של היום מאפשרת לנו \"לחוות\" את האירועים ההיסטוריים, לא רק לקרוא או לשמוע עליהם.",p2:"באמצעות טכנולוגיות בינה מלאכותית מתקדמות, אני יוצר ארכיון חי של ההיסטוריה, התרבות והרגעים האנושיים שהפכו את הכפרים הדרוזיים לפסיפס ייחודי. המיזם משחזר ומחייה מקומות שתועדו בתמונות אך נעלמו, אירועי מפתח כדוגמת כינון המועצות המקומיות, דמויות וסיפורים.",p3:"המיזם אינו רק שימור, הוא גשר בין דורות: הדור הצעיר יכול \"לטייל\" בסמטאות שבהן גדלו סבא וסבתא, ללמוד על המורשת דרך חוויה ויזואלית, ולהבין איך ההחלטות של אתמול מעצבות את המחר.",noteH:"הערה:",note:"המיזם החל באפריל 2025, כשכלי הבינה המלאכותית ליצירת וידאו היו עדיין בתחילת דרכם. הסרטונים משקפים את יכולות הטכנולוגיה באותה תקופה, ובכך מתעדים גם פרק מוקדם בהתפתחותה.",kin:"כנרת",sea:"הים התיכון"},
+ ar:{kicker:"مشروع من RabieMan Labs",title:"الذاكرة الرقمية للقرى الدرزية",lead:"رحلة عبر الزمن إلى ملامح القرى الدرزية في القرن الماضي: صور وأفلام أرشيفية أُعيدت إلى الحياة بالذكاء الاصطناعي.",videos:"فيديو",villages:"قرى",regions:"مناطق",hint:"اضغطوا على قرية في الخريطة",all:"الكل",carmel:"الكرمل",galil:"الجليل",golan:"الجولان",heritage:"تراث ومجتمع",beyond:"ما وراء القرى",old:"من الأول",new:"من الأحدث",count:n=>n+" فيديو",empty:"لا توجد فيديوهات لهذا الاختيار",project:"مشروع من",hosted:"الفيديوهات مستضافة على YouTube ومعروضة هنا بالتضمين.",close:"إغلاق",preview:"معاينة: الصور المصغرة والتشغيل داخل الصفحة ستعمل في الموقع الحي. هنا يفتح الضغط على البطاقة الفيديو في YouTube.",haifa:"حيفا",hermon:"جبل الشيخ",about:"عن المشروع",aboutTitle:"مشروع «الذاكرة الرقمية للقرى الدرزية» بالذكاء الاصطناعي",motto:"«الماضي يحيا من خلال عيون المستقبل»",by:"بقلم ربيع م. منصور",p1:"تتيح لنا تكنولوجيا اليوم أن «نعيش» الأحداث التاريخية، لا أن نقرأ أو نسمع عنها فحسب.",p2:"باستخدام تقنيات متقدمة للذكاء الاصطناعي، أبني أرشيفاً حيّاً للتاريخ والثقافة واللحظات الإنسانية التي جعلت من القرى الدرزية فسيفساء فريدة. يعيد المشروع إحياء أماكن وثّقتها الصور لكنها اختفت، وأحداثٍ مفصلية مثل تأسيس المجالس المحلية، وشخصياتٍ وقصصاً.",p3:"المشروع ليس حفظاً فحسب، بل جسر بين الأجيال: يستطيع الجيل الشاب أن «يتجوّل» في الأزقة التي نشأ فيها الأجداد، وأن يتعرّف على التراث من خلال تجربة بصرية، وأن يفهم كيف تصوغ قرارات الأمس ملامح الغد.",noteH:"ملاحظة:",note:"انطلق المشروع في نيسان 2025، حين كانت أدوات الذكاء الاصطناعي لإنتاج الفيديو لا تزال في بداياتها. تعكس الفيديوهات قدرات التقنية في تلك الفترة، وهي بذلك توثّق أيضاً مرحلة مبكرة من تطوّرها.",kin:"بحيرة طبريا",sea:"البحر المتوسط"},
+ en:{kicker:"A RabieMan Labs project",title:"The Digital Memory of the Druze Villages",lead:"A journey back in time to the look of the Druze villages in the last century: archival photos and films brought back to life with AI.",videos:"videos",villages:"villages",regions:"regions",hint:"Tap a village on the map",all:"All",carmel:"Carmel",galil:"Galilee",golan:"Golan",heritage:"Heritage & community",beyond:"Beyond the villages",old:"Oldest first",new:"Newest first",count:n=>n+" videos",empty:"No videos for this selection",project:"A project by",hosted:"Videos are hosted on YouTube and embedded here.",close:"Close",preview:"Preview: thumbnails and in-page playback work on the live site. Here a card opens the video on YouTube.",haifa:"Haifa",hermon:"Mt Hermon",about:"About the project",aboutTitle:"The Digital Memory of the Druze Villages: an AI project",motto:"“The past lives on through the eyes of the future”",by:"By Rabie M. Mansour",p1:"Today’s technology lets us experience historical events, not only read or hear about them.",p2:"Using advanced AI technologies, I am building a living archive of the history, culture and human moments that made the Druze villages a unique mosaic. The project restores and revives places that were captured in photographs but have since disappeared, key events such as the founding of the local councils, and people and stories.",p3:"The project is more than preservation. It is a bridge between generations: young people can “walk” the alleys where their grandparents grew up, learn about their heritage through a visual experience, and understand how yesterday’s decisions shape tomorrow.",noteH:"Note:",note:"The project began in April 2025, when AI video tools were still in their early days. The videos reflect what the technology could do at the time, and so they also document an early chapter in its development.",kin:"Sea of Galilee",sea:"Mediterranean"}
 };
 const V={
  isfiya:{he:"עספיא",ar:"عسفيا",en:"Isfiya",r:"carmel",x:194,y:737,lx:228,ly:728,a:"start"},
@@ -295,6 +318,8 @@ $("grid").addEventListener("click",e=>{const a=e.target.closest(".card");if(!a||
   $("dlgV").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;dlg.showModal()});
 const close=()=>{dlg.close()};$("dlgX").addEventListener("click",close);
 dlg.addEventListener("close",()=>{$("dlgV").innerHTML=""});dlg.addEventListener("click",e=>{if(e.target===dlg)close()});
+const ab=$("about");$("aboutBtn").addEventListener("click",()=>{if(ab.showModal)ab.showModal();else ab.setAttribute("open","")});
+$("aboutX").addEventListener("click",()=>ab.close());ab.addEventListener("click",e=>{if(e.target===ab)ab.close()});
 $("note").hidden=LIVE;
 all();
 }
