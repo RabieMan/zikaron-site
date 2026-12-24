@@ -20,6 +20,9 @@
 - `CNAME` — custom domain for GitHub Pages
 - `.nojekyll` — serve files as-is
 
+## 🌐 Hosting
+GitHub Pages from `main`, behind Cloudflare (proxied since 24 Dec 2026). HSTS and the other security headers come from the Cloudflare rule `security-headers`. Its CSP allows only what the page loads from outside: YouTube thumbnails (`i.ytimg.com`), the player (`youtube-nocookie.com`), Terrain Tiles (`s3.amazonaws.com/elevation-tiles-prod/`) and the relief image built in the browser (`blob:`). A new outside source must be added to that rule first, or the browser blocks it.
+
 ## 🛠️ Adding or removing a video
 Edit the `D` array in `index.html`: `[id, title, duration, [villages], group, region]`, newest first.
 
